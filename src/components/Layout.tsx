@@ -13,7 +13,7 @@ export const Header: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <Building2 size={28} />
-          <h1 className="text-2xl font-bold">WorkOrder Pro</h1>
+          <h1 className="text-2xl font-bold">City Issue Reporting</h1>
         </div>
 
         <div className="hidden md:flex items-center gap-6">
