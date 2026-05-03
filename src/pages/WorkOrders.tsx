@@ -190,7 +190,7 @@ interface WorkOrderModalProps {
 }
 
 const WorkOrderModal: React.FC<WorkOrderModalProps> = ({ workOrder, onClose, onSave }) => {
-  const { issues, departments, users, addWorkOrder } = useAppStore();
+  const { issues, departments, users, addWorkOrder, addIssue, currentUser } = useAppStore();
   const [formData, setFormData] = React.useState<Partial<WorkOrder>>(
     workOrder || {
       issueId: '',
@@ -202,13 +202,33 @@ const WorkOrderModal: React.FC<WorkOrderModalProps> = ({ workOrder, onClose, onS
       progressNotes: [],
     }
   );
+  const [isOtherIssue, setIsOtherIssue] = React.useState(false);
+  const [customIssueDescription, setCustomIssueDescription] = React.useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
+    let issueId = formData.issueId || '';
+
+    // If "Other issue" is selected, create a new issue
+    if (isOtherIssue && customIssueDescription) {
+      const newIssue: Issue = {
+        id: `issue-${Date.now()}`,
+        title: customIssueDescription,
+        description: customIssueDescription,
+        priority: (formData.priority as any) || 'medium',
+        status: 'open',
+        reportedBy: currentUser?.id || 'user-1',
+        reportedDate: new Date(),
+        location: '',
+      };
+      addIssue(newIssue);
+      issueId = newIssue.id;
+    }
+
     const newWO: WorkOrder = {
       id: workOrder?.id || `wo-${Date.now()}`,
-      issueId: formData.issueId || '',
+      issueId: issueId,
       departmentId: formData.departmentId || '',
       assignedTo: formData.assignedTo,
       status: (formData.status as any) || 'pending',
@@ -236,8 +256,17 @@ const WorkOrderModal: React.FC<WorkOrderModalProps> = ({ workOrder, onClose, onS
           <div>
             <label className="block text-sm font-medium mb-1">Issue</label>
             <select
-              value={formData.issueId || ''}
-              onChange={(e) => setFormData({ ...formData, issueId: e.target.value })}
+              value={isOtherIssue ? 'other' : (formData.issueId || '')}
+              onChange={(e) => {
+                if (e.target.value === 'other') {
+                  setIsOtherIssue(true);
+                  setFormData({ ...formData, issueId: '' });
+                } else {
+                  setIsOtherIssue(false);
+                  setCustomIssueDescription('');
+                  setFormData({ ...formData, issueId: e.target.value });
+                }
+              }}
               className="w-full border rounded px-3 py-2"
               required
             >
@@ -247,8 +276,23 @@ const WorkOrderModal: React.FC<WorkOrderModalProps> = ({ workOrder, onClose, onS
                   {i.title}
                 </option>
               ))}
+              <option value="other">Other issue</option>
             </select>
           </div>
+
+          {isOtherIssue && (
+            <div>
+              <label className="block text-sm font-medium mb-1">Describe the issue</label>
+              <textarea
+                value={customIssueDescription}
+                onChange={(e) => setCustomIssueDescription(e.target.value)}
+                placeholder="Enter your issue details here..."
+                className="w-full border rounded px-3 py-2 resize-none"
+                rows={3}
+                required
+              />
+            </div>
+          )}
 
           <div>
             <label className="block text-sm font-medium mb-1">Department</label>
