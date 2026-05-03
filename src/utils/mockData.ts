@@ -1,0 +1,161 @@
+import type { User, Department, Issue, WorkOrder, ProgressNote } from '../types/index';
+
+export const mockUsers: User[] = [
+  {
+    id: 'user-1',
+    name: 'Admin User',
+    email: 'admin@example.com',
+    role: 'admin',
+    active: true,
+    createdAt: new Date('2024-01-01'),
+  },
+  {
+    id: 'user-2',
+    name: 'John Manager',
+    email: 'john@example.com',
+    role: 'manager',
+    departmentId: 'dept-1',
+    active: true,
+    createdAt: new Date('2024-01-05'),
+  },
+  {
+    id: 'user-3',
+    name: 'Jane Manager',
+    email: 'jane@example.com',
+    role: 'manager',
+    departmentId: 'dept-2',
+    active: true,
+    createdAt: new Date('2024-01-05'),
+  },
+  {
+    id: 'user-4',
+    name: 'Mike Staff',
+    email: 'mike@example.com',
+    role: 'staff',
+    departmentId: 'dept-1',
+    active: true,
+    createdAt: new Date('2024-02-01'),
+  },
+  {
+    id: 'user-5',
+    name: 'Sarah Staff',
+    email: 'sarah@example.com',
+    role: 'staff',
+    departmentId: 'dept-2',
+    active: true,
+    createdAt: new Date('2024-02-01'),
+  },
+];
+
+export const mockDepartments: Department[] = [
+  {
+    id: 'dept-1',
+    name: 'Maintenance',
+    code: 'MAINT',
+    description: 'Responsible for facility maintenance and repairs',
+    managerIds: ['user-2'],
+    active: true,
+    createdAt: new Date('2024-01-01'),
+  },
+  {
+    id: 'dept-2',
+    name: 'Utilities',
+    code: 'UTIL',
+    description: 'Manages water, electricity, and waste systems',
+    managerIds: ['user-3'],
+    active: true,
+    createdAt: new Date('2024-01-01'),
+  },
+  {
+    id: 'dept-3',
+    name: 'Cleaning Services',
+    code: 'CLEAN',
+    description: 'Handles facility cleaning and sanitation',
+    managerIds: [],
+    active: true,
+    createdAt: new Date('2024-01-15'),
+  },
+];
+
+export const mockIssues: Issue[] = [
+  {
+    id: 'issue-1',
+    title: 'Leaky faucet in Building A',
+    description: 'Water leaking from the main bathroom faucet on 3rd floor',
+    priority: 'medium',
+    status: 'assigned',
+    reportedBy: 'user-1',
+    reportedDate: new Date('2024-05-01'),
+    location: 'Building A, Floor 3, Bathroom',
+  },
+  {
+    id: 'issue-2',
+    title: 'Electrical outage in west wing',
+    description: 'Power outage affecting west wing offices',
+    priority: 'critical',
+    status: 'in-progress',
+    reportedBy: 'user-1',
+    reportedDate: new Date('2024-05-02'),
+    location: 'Building B, West Wing',
+  },
+  {
+    id: 'issue-3',
+    title: 'HVAC malfunction',
+    description: 'Air conditioning not working in meeting rooms',
+    priority: 'high',
+    status: 'open',
+    reportedBy: 'user-1',
+    reportedDate: new Date('2024-05-03'),
+    location: 'Building A, Meeting Rooms',
+  },
+];
+
+export const mockWorkOrders: WorkOrder[] = [
+  {
+    id: 'wo-1',
+    issueId: 'issue-1',
+    departmentId: 'dept-1',
+    assignedTo: 'user-4',
+    status: 'in-progress',
+    priority: 'medium',
+    estimatedCompletionDate: new Date('2024-05-07'),
+    progressNotes: [
+      {
+        id: 'note-1',
+        workOrderId: 'wo-1',
+        note: 'Started work - assessed damage to faucet',
+        createdBy: 'user-4',
+        createdAt: new Date('2024-05-04'),
+      },
+      {
+        id: 'note-2',
+        workOrderId: 'wo-1',
+        note: 'Ordered replacement parts, ETA 2 days',
+        createdBy: 'user-4',
+        createdAt: new Date('2024-05-05'),
+      },
+    ],
+    createdAt: new Date('2024-05-02'),
+    updatedAt: new Date('2024-05-05'),
+  },
+  {
+    id: 'wo-2',
+    issueId: 'issue-2',
+    departmentId: 'dept-2',
+    assignedTo: 'user-5',
+    status: 'in-progress',
+    priority: 'critical',
+    estimatedCompletionDate: new Date('2024-05-03'),
+    progressNotes: [
+      {
+        id: 'note-3',
+        workOrderId: 'wo-2',
+        note: 'Emergency team dispatched - investigating circuit breaker',
+        createdBy: 'user-5',
+        createdAt: new Date('2024-05-02'),
+      },
+    ],
+    createdAt: new Date('2024-05-02'),
+    updatedAt: new Date('2024-05-02'),
+  },
+];
